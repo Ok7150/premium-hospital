@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0D3B66;
+  --color-primary-light: #1B5B94;
+  --color-primary-dark: #07213B;
+  
+  --color-secondary: #14213D;
+  --color-secondary-light: #20335C;
+  --color-secondary-dark: #0A1224;
+  
+  --color-accent: #D4AF37;
+  --color-accent-light: #E5C158;
+  --color-accent-dark: #B39124;
+  
+  --color-surface-light: #F8FAFC;
+  --color-surface-dark: #0F172A;
+  
+  --color-darkText: #111827;
+  --color-dark-text: #111827;
+
+  --font-heading: "Playfair Display", serif;
+  --font-body: "Inter", sans-serif;
+  
+  --tracking-luxury: 0.05em;
+  --tracking-luxury-wide: 0.1em;
+  --tracking-luxury-widest: 0.15em;
+  --tracking-luxuryWide: 0.1em;
+  --tracking-luxuryWidest: 0.15em;
+  
+  --shadow-premium: 0 10px 30px -10px rgba(13, 59, 102, 0.08);
+  --shadow-premium-hover: 0 20px 40px -15px rgba(212, 175, 55, 0.15);
+  --shadow-premiumHover: 0 20px 40px -15px rgba(212, 175, 55, 0.15);
+  --shadow-glass: 0 8px 32px 0 rgba(13, 59, 102, 0.04);
+}
+
+@layer base {
+  body {
+    @apply font-body text-darkText bg-white antialiased overflow-x-hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-luxury;
+  }
+}
+
+/* Lenis smooth scrolling config */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overflow: clip;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F8FAFC;
+}
+::-webkit-scrollbar-thumb {
+  background: #0D3B66;
+  border-radius: 4px;
+  border: 2px solid #F8FAFC;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D4AF37;
+}
+
+/* Premium selection */
+::selection {
+  background-color: rgba(212, 175, 55, 0.2);
+  color: #14213D;
+}
+
+/* Custom utility animations */
+.glow-pulse {
+  box-shadow: 0 0 50px 0 rgba(13, 59, 102, 0.05);
+  animation: pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.15;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scale(1.05);
+  }
+}
+
+/* Custom premium card reflection effect */
+.luxury-hover-glow {
+  position: relative;
+  transition: all 0.5s ease;
+}
+
+.luxury-hover-glow::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  box-shadow: 0 20px 40px -15px rgba(212, 175, 55, 0.12);
+  pointer-events: none;
+}
+
+.luxury-hover-glow:hover::after {
+  opacity: 1;
+}
